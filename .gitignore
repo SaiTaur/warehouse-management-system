@@ -1,0 +1,1 @@
+node_modules/\ndist/\n.env\n.env.local\n.venv/\n__pycache__/\n*.py[cod]\ndb.sqlite3\nplaywright-report/\ntest-results/\n.coverage\n
