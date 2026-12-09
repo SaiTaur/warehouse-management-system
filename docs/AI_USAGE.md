@@ -9,4 +9,12 @@ AI assistance was used to draft the initial architecture, source scaffolding, UI
 4. Run `npm install`, `npx playwright install chromium`, and `npm test` with a seeded technician account. Preserve the generated full JSON report and actual exit code.
 5. Build with `npm run build`, inspect mobile layout, and test API connectivity against the intended hosted deployment.
 
-No passing test, deployment, public repository or live URL is claimed by the supplied source package. The Playwright test skips unless a local technician password is provided. Correct any failures found during the above checks and update this document with actual commands, outcomes and known gaps. Do not represent planned checks as completed checks.
+## Local verification for the runnable application
+
+- Django system checks, migration drift checks, and clean SQLite migrations passed.
+- Running `python manage.py seed_demo` twice succeeded. The API tests verify that repeat seeding preserves the expected user, location, shuttle, and snapshot counts.
+- `python manage.py test inventory` passed both test cases, covering JWT login, role authorization, pallet validation, stock conflicts, and load/unload persistence.
+- `npm run build` passed.
+- `npm test` passed the Chromium technician workflow. It exercised loading and unloading and observed both changes from a second browser session at mobile viewport width.
+
+The Playwright scenario requires a seeded local technician account. Hosted connectivity and PostgreSQL behavior still need verification.

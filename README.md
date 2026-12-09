@@ -4,21 +4,14 @@ Assessment project using a React + TypeScript frontend and a Django REST Framewo
 
 ## Repository layout
 
-- `frontend/` — Vite, React and TypeScript project configuration and UI documentation.
-- `backend/` — reserved for the Django REST Framework API.
+- `frontend/` — React and TypeScript warehouse UI and Playwright test.
+- `backend/` — Django REST Framework API, database migrations, and demo data.
 - `docs/` — architecture decisions, AI-use disclosure and evaluation configuration.
 
-## Current handoff status
+## Local setup
 
-The files supplied so far include frontend configuration and documentation. The actual frontend source directory (`frontend/src/`), Playwright test files, and Django backend source/dependency files were not present in the supplied file set when this repository was organized. Add those before treating the application as runnable or complete.
-
-## Frontend
-
-See [frontend README](frontend/README.md). Requires Node.js 20+.
-
-## Backend
-
-The intended backend is Django REST Framework with JWT authentication and a database configured through `DATABASE_URL`. Backend source files and setup instructions still need to be added.
+1. Follow the [API setup](backend/README.md) to migrate and seed a local database and start Django.
+2. Follow the [frontend setup](frontend/README.md) to install dependencies and open StockPilot.
 
 ## Documentation
 

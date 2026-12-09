@@ -1,14 +1,14 @@
 # StockPilot — Warehouse Management UI
 
-React 18 + TypeScript + Vite. Node.js 20+ recommended.
+React 18 + TypeScript + Vite. Use Node.js 22.12+ on the Node 22 release line, or Node.js 24.
 
 ## Local run
 ```bash
-npm install
+npm ci
 # Set VITE_API_BASE_URL=http://127.0.0.1:8000/api in your shell or .env.local
 npm start
 ```
-Set `HOST` / `PORT` for the Vite development server. Frontend API URL uses `VITE_API_BASE_URL`, with `API_BASE_URL` as the Vite config fallback. API setup, migration and demo seeding are intended to be documented in the backend README.
+Set `HOST` / `PORT` for the Vite development server. Use `VITE_API_BASE_URL` for an API URL including `/api`. The fallback appends `/api` to `API_BASE_URL`. Follow the [API setup](../backend/README.md) before signing in.
 
 ## Tests
 ```bash
@@ -16,7 +16,7 @@ npx playwright install chromium
 # Set EVAL_TECHNICIAN_USERNAME and EVAL_TECHNICIAN_PASSWORD for a seeded local account.
 npm test
 ```
-Playwright uses `UI_BASE_URL` or `BASE_URL`, Chromium, and emits a full JSON report to `PLAYWRIGHT_JSON_OUTPUT_FILE` (default `test-results/results.json`). The evaluator starts servers; this config deliberately does not start another server. The primary E2E scenario is intended to sign in as a technician and perform a pallet load. Run after the API is ready and seeded.
+Playwright uses `UI_BASE_URL` or `BASE_URL`, Chromium, and emits a full JSON report to `PLAYWRIGHT_JSON_OUTPUT_FILE` (default `test-results/results.json`). Start the seeded API and UI before running the test. The test signs in as a technician, loads a pallet, and unloads it.
 
 ## Demo users
 `demo_admin`, `demo_auditor`, `demo_technician`. Passwords are supplied privately in the assessment form and must never be committed.
